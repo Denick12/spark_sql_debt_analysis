@@ -90,5 +90,15 @@ spark.sql("""
 spark.sql("""
     SELECT country_name, COUNT(*) AS num_principal_repayments
     FROM debt_data
-    WHERE LOWER(indicator_na_
+    WHERE LOWER(indicator_name) LIKE '%principal repayment%'
+    GROUP BY country_name
+    ORDER BY num_principal_repayments DESC
+""").show()
 
+# 7. Most common debt indicator across all countries
+spark.sql("""
+    SELECT indicator_name, COUNT(*) AS num_debt_indicator
+    FROM debt_data
+    GROUP BY indicator_name
+    ORDER BY num_debt_indicator DESC
+""").show()
