@@ -1,5 +1,31 @@
-# spark_sql_debt_analysis
+# 📊 PySpark SQL Debt Data Analysis
 
+## 📌 Project Overview
+This project analyzes an international debt dataset using **PySpark SQL**.  
+It answers 7 key questions related to country-level debt, principal repayments, and debt indicators.  
+
+The dataset includes:
+- Country names & codes
+- Debt amounts
+- Debt indicator names & codes
+
+---
+
+## 🛠 Features
+- **Data Cleaning:** Removes rows with missing or empty country names/codes  
+- **SQL Queries:** Uses `spark.sql()` for efficient aggregation and filtering  
+- **Insights:** Identifies the largest debt holders, most common indicators, and repayment patterns  
+
+---
+
+## 📂 Dataset
+- **File:** `international_debt_with_missing_values.csv`
+- Contains country-level debt data with multiple debt indicators.
+
+---
+
+## 📜 PySpark Code
+```python
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
 
@@ -64,15 +90,5 @@ spark.sql("""
 spark.sql("""
     SELECT country_name, COUNT(*) AS num_principal_repayments
     FROM debt_data
-    WHERE LOWER(indicator_name) LIKE '%principal repayment%'
-    GROUP BY country_name
-    ORDER BY num_principal_repayments DESC
-""").show()
+    WHERE LOWER(indicator_na_
 
-# 7. Most common debt indicator across all countries
-spark.sql("""
-    SELECT indicator_name, COUNT(*) AS num_debt_indicator
-    FROM debt_data
-    GROUP BY indicator_name
-    ORDER BY num_debt_indicator DESC
-""").show()
